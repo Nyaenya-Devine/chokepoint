@@ -170,6 +170,7 @@
   ],
   "overrides": {
     "tar": "8.1.5",
-    "minimatch": "11.0.11"
+    "minimatch": "11.0.11",
+    "@electron/asar": "4.3.4"
   }
 }
