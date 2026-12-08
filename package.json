@@ -169,7 +169,7 @@
     "desktop-app"
   ],
   "overrides": {
-    "tar": "7.5.24",
+    "tar": "8.1.5",
     "minimatch": "11.0.11"
   }
 }
