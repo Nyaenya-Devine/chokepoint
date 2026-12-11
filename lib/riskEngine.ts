@@ -7,7 +7,7 @@
  */
 
 import type { LedgerEntry } from "./ledger";
-import type { RiskAssessment, Severity } from "./anomaly";
+import type { Severity } from "./anomaly";
 
 export interface AgentRiskProfile {
   actor: string;
@@ -38,12 +38,29 @@ function detectActorType(actor: string): "human" | "agent" | "unknown" {
   return "human";
 }
 
-function calculateTrustDecay(profile: Partial<AgentRiskProfile>, now: number): number {
+export function calculateTrustDecay(profile: Partial<AgentRiskProfile>, now: number): number {
   // Trust decays faster if recent risky actions
   const baseDecay = 0.95;
   const riskPenalty = (profile.riskScore || 0) / 100 * 0.3;
   const escalationPenalty = (profile.privilegeEscalations || 0) * 0.05;
-  return Math.max(0.1, baseDecay - riskPenalty - escalationPenalty);
+
+  // `now` was accepted and never used, so nothing here actually changed with
+  // time despite the field being documented as "less trusted over time". The
+  // parameter is the missing half of that feature, so it is implemented rather
+  // than deleted: a profile last active more than a day ago loses trust at a
+  // slow rate (0.01/day, capped at 0.2) — enough that dormant accounts rank
+  // below active ones at equal risk, without overwhelming the risk signals.
+  let stalenessPenalty = 0;
+  if (profile.lastSeen) {
+    const idleMs = now - new Date(profile.lastSeen).getTime();
+    if (Number.isFinite(idleMs) && idleMs > 0) {
+      const idleDays = idleMs / 86_400_000;
+      const idleAfterGrace = Math.max(0, idleDays - 1);
+      stalenessPenalty = Math.min(0.2, idleAfterGrace * 0.01);
+    }
+  }
+
+  return Math.max(0.1, baseDecay - riskPenalty - escalationPenalty - stalenessPenalty);
 }
 
 export function buildRiskProfiles(entries: LedgerEntry[]): AgentRiskProfile[] {
@@ -128,7 +145,7 @@ export function buildRiskProfiles(entries: LedgerEntry[]): AgentRiskProfile[] {
     else if (score >= 20) severity = "MEDIUM";
 
     const trustDecay = calculateTrustDecay(
-      { riskScore: score, privilegeEscalations },
+      { riskScore: score, privilegeEscalations, lastSeen },
       Date.now()
     );
 

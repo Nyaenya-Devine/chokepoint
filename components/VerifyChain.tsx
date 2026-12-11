@@ -5,7 +5,7 @@ import { ShieldCheck, AlertTriangle, RefreshCw, CheckCircle2 } from "lucide-reac
 import type { Role } from "@/lib/authz";
 import { can } from "@/lib/authz";
 
-export default function VerifyChain({ username, role }: { username: string; role: Role }) {
+export default function VerifyChain({ role }: { role: Role }) {
   const [result, setResult] = useState<{ valid: boolean; total: number; firstInvalid: number | null; reason: string | null } | null>(null);
   const [busy, setBusy] = useState(false);
   const allowed = can(role, "verify_integrity");

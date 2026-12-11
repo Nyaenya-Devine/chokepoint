@@ -3,12 +3,6 @@ import { store } from "@/lib/store";
 import { getSessionUid } from "@/lib/session";
 import VerifyChain from "@/components/VerifyChain";
 
-const sevClass: Record<string, string> = {
-  CRITICAL: "badge-risk-critical",
-  HIGH: "badge-risk-high",
-  MEDIUM: "badge-risk-medium",
-  LOW: "badge-risk-low",
-};
 
 export default async function AuditPage() {
   const uid = await getSessionUid();
@@ -29,7 +23,7 @@ export default async function AuditPage() {
       </div>
 
       <div className="card mb-16">
-        <VerifyChain username={user.username} role={user.role} />
+        <VerifyChain role={user.role} />
       </div>
 
       <div className="card">

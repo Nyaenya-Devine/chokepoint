@@ -1,9 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Beaker, ShieldAlert, Play, AlertTriangle } from "lucide-react";
+import {
+  Beaker,
+  ShieldAlert,
+  Play,
+} from "lucide-react";
 
-export default function SimulationClient({ role }: { role: string }) {
+export default function SimulationClient() {
   const [simResult, setSimResult] = useState<any>(null);
   const [impResult, setImpResult] = useState<any>(null);
   const [loadingSim, setLoadingSim] = useState(false);

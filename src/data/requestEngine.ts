@@ -3,8 +3,10 @@
  * Endless high-impact requests that need 4-eyes approval, with per-tenant policies
  */
 
-import { requestTemplates, generateRequest, type RequestTemplate } from './requestTemplates';
-import { tenants } from './tenants';
+import {
+  requestTemplates,
+} from './requestTemplates';
+
 
 export interface LiveRequest {
   id: string;

@@ -8,20 +8,17 @@
 import Link from "next/link";
 import {
   ShieldCheck,
-  Lock,
   KeyRound,
   Fingerprint,
   Activity,
   ArrowRight,
   CheckCircle2,
-  Zap,
   Eye,
   Layers,
   ShieldAlert,
   Hash,
   FileKey,
   UsersRound,
-  AlertTriangle,
   BookOpenCheck,
 } from "lucide-react";
 

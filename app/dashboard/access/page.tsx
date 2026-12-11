@@ -105,7 +105,6 @@ export default async function AccessPage() {
 
       <div className="card">
         <AccessConsole
-          requesterRole={user.role}
           pending={pending}
           canRequest={canPropose(user.role)}
           canApprove={user.role === "admin"}

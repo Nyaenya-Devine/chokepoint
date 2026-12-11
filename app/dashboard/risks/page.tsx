@@ -1,5 +1,5 @@
 import { store } from "@/lib/store";
-import { getSessionUid } from "@/lib/session";
+ "@/lib/session";
 import { Activity, AlertTriangle } from "lucide-react";
 
 const sevClass: Record<string, string> = {
@@ -19,7 +19,6 @@ const RULES = [
 ];
 
 export default async function RisksPage() {
-  const uid = (await getSessionUid())!;
   const risks = store.risks();
   const summary = store.riskSummary();
 

@@ -17,12 +17,10 @@ interface MandateView {
 const DUAL = ["grant_role", "elevate_privilege", "revoke_access", "rotate_secret", "delete_record"];
 
 export default function AccessConsole({
-  requesterRole,
   pending,
   canRequest,
   canApprove,
 }: {
-  requesterRole: string;
   pending: MandateView[];
   canRequest: boolean;
   canApprove: boolean;

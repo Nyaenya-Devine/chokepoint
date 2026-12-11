@@ -23,7 +23,7 @@ export default async function SimulationPage() {
         </div>
         <span className="badge badge-risk-medium">simulation only</span>
       </div>
-      <SimulationClient role={user.role} />
+      <SimulationClient />
     </>
   );
 }

@@ -4,9 +4,7 @@ import { assessEntry, assessLedger } from "../lib/anomaly";
 import { randomUUIDv4 } from "../lib/crypto";
 
 const SECRET = "t";
-let n = 0;
 function ev(overrides: Partial<AuditEvent>): AuditEvent {
-  n++;
   return {
     id: randomUUIDv4(),
     ts: new Date().toISOString(),

@@ -7,7 +7,7 @@ import "server-only";
 import { hashPassword, randomToken, randomUUIDv4 } from "./crypto";
 import { appendEntry, verifyChain, type LedgerEntry } from "./ledger";
 import { assessLedger } from "./anomaly";
-import type { AppState, Mandate, PublicUser, User } from "./types";
+import type { Mandate, PublicUser, User } from "./types";
 import type { Action, Role } from "./authz";
 import { mandateFingerprint, type BlastRadius, type MandateEnvironment } from "./mandatePolicy";
 
@@ -134,7 +134,7 @@ class Store {
     return mandate;
   }
   decideMandate(id: string, approverId: string, decision: "approved" | "rejected"): Mandate | undefined { const m = this.mandates.find((x) => x.id === id); if (m) { m.state = decision; m.approverId = approverId; } return m; }
-  createSession(userId: string): { token: string; expiresAt: string } { const token = randomToken(); return { token, expiresAt: new Date(Date.now() + 60 * 60_000).toISOString() }; }
+  createSession(): { token: string; expiresAt: string } { const token = randomToken(); return { token, expiresAt: new Date(Date.now() + 60 * 60_000).toISOString() }; }
   reset(): void { this.initialized = false; this.users = []; this.ledger = []; this.mandates = []; this.init(); }
 }
 function actionCategory(action: string): string { if (/login_failed|auth_failed/.test(action)) return "Failed auth"; if (/login/.test(action)) return "Auth"; if (/grant_agent|request_agent_action/.test(action)) return "Agent"; if (/grant_role|elevate|revoke|rotate|delete/.test(action)) return "Privilege"; if (/approve|reject|request_mandate|approve_blocked/.test(action)) return "Dual-control"; if (/scan/.test(action)) return "Scan"; if (/verify_integrity/.test(action)) return "Verify"; if (/export/.test(action)) return "Export"; if (/view_log/.test(action)) return "View"; return "Other"; }
