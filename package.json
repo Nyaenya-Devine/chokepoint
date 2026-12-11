@@ -55,7 +55,8 @@
     "tailwindcss": "^4",
     "typescript": "6.0.3",
     "vitest": "^5.0.5",
-    "wait-on": "^9.5.1"
+    "wait-on": "^9.5.1",
+    "xmlbuilder2": "^4.1.0"
   },
   "build": {
     "appId": "com.chokepoint.security",
