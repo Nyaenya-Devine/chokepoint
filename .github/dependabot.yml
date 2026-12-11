@@ -13,8 +13,21 @@ updates:
       include: "scope"
     reviewers: ["Nyaenya-Devine"]
     groups:
+      # Runtime dependencies are grouped separately from dev ones so a single
+      # PR carries them and a major bump is visible in one diff rather than
+      # scattered across six. Without this, every runtime bump opened its own
+      # PR — orbitdesk had ten open at once, which is how a superseded bump
+      # (next 16.4.3) sat around for weeks after main had already reached
+      # 16.4.6.
+      production:
+        dependency-type: "production"
+        update-types: ["minor", "patch"]
+      # Majors stay ungrouped and get their own PR: a Tailwind 3 -> 4 style
+      # bump needs a migration commit alongside it, and silently batching it
+      # with five innocuous patches hides that.
       dev-dependencies:
-        patterns: ["@types/*", "eslint*", "tailwindcss", "vitest*"]
+        dependency-type: "development"
+        patterns: ["@types/*", "eslint*", "tailwindcss", "vitest*", "postcss*", "@tailwindcss/*", "autoprefixer"]
         update-types: ["minor", "patch"]
       electron:
         patterns: ["electron", "electron-builder", "electron-updater", "electron-log"]
