@@ -51,7 +51,7 @@
     "electron": "^45.2.1",
     "electron-builder": "^26.18.1",
     "eslint": "10.16.0",
-    "eslint-config-next": "16.5.0",
+    "eslint-config-next": "16.5.1",
     "tailwindcss": "^4",
     "typescript": "6.0.3",
     "vitest": "^5.0.5",
