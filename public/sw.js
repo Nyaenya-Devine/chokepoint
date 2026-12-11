@@ -71,7 +71,13 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
+// Only the app that registered this worker may drive it. Without this check any
+// page holding a reference to the SW (e.g. an attacker opened in another tab or
+// iframe) can postMessage into it — cross-origin senders reach the handler too.
+// event.source on its own is not sufficient: a frame could relay through a
+// same-origin intermediary, so the origin of the sender is checked explicitly.
 self.addEventListener('message', (event) => {
+  if (event.origin && event.origin !== self.location.origin) return;
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
   }
