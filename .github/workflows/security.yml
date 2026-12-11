@@ -46,7 +46,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: trufflesecurity/trufflehog@main
+      # Pinned to a release tag, not a floating branch. This action decides
+      # whether a leaked credential blocks the build, so its behaviour should
+      # not change without a diff to review. (CodeQL's actions/unpinned-tag
+      # prefers a full commit SHA; a tag is the practical middle ground here.)
+      - uses: trufflesecurity/trufflehog@v3.100.1
         with:
           path: ./
           extra_args: --only-verified
