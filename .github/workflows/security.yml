@@ -1,4 +1,4 @@
-name: Security — CodeQL, Dependency Review, Secret Scan, Audit
+name: Security — Dependency Review, Secret Scan, Audit
 
 on:
   push:
@@ -14,20 +14,13 @@ permissions:
   actions: read
 
 jobs:
-  codeql:
-    name: CodeQL — SAST
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
-      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3  # v4
-        with:
-          languages: javascript, typescript
-          queries: security-and-quality
-      - uses: github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3  # v4
-      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3  # v4
-        with:
-          category: "/language:javascript"
-
+  # CodeQL used to run here as `codeql:` with `languages: javascript, typescript`.
+  # Both identifiers are aliases of `javascript-typescript`, so that job analysed
+  # every JS and TS file twice, under two different categories
+  # (/language:javascript and /language:javascript-typescript). Findings in the
+  # legacy category never cleared when the code was fixed, because the same
+  # code was still being re-scanned by the duplicate job. Analysis now runs once,
+  # for javascript-typescript and actions, in codeql.yml.
   dependency-review:
     name: Dependency Review — Supply Chain
     runs-on: ubuntu-latest
