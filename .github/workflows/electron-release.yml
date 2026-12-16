@@ -31,16 +31,21 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
-      - name: Setup Node 20
+      - name: Setup Node 22
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install deps
         run: npm ci --ignore-scripts
 
-      - name: Next Build — verify LinkedIn dock + orbit + toast modern + pause
+      - name: Generate ephemeral build-only credentials
+        shell: bash
+        run: |
+          node -e "const fs=require('fs'), c=require('crypto'); for(const key of ['CHOKEPOINT_SECRET','CHOKEPOINT_ADMIN_PASSWORD','CHOKEPOINT_OPERATOR_PASSWORD','CHOKEPOINT_AUDITOR_PASSWORD','CHOKEPOINT_VIEWER_PASSWORD']) fs.appendFileSync(process.env.GITHUB_ENV, key+'='+c.randomBytes(32).toString('hex')+'\n');"
+
+      - name: Next Build
         run: npm run build
 
       - name: Generate SBOM — CycloneDX for supply chain transparency
