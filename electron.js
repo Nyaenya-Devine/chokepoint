@@ -68,9 +68,10 @@ function createWindow() {
     mainWindow.loadURL('http://localhost:3000');
     mainWindow.webContents.openDevTools({ mode: 'detach' });
   } else {
-    mainWindow.loadURL('https://chokepoint-demo.vercel.app').catch(() => {
-      mainWindow.loadFile(path.join(__dirname, 'out/index.html')).catch(() => {
-        mainWindow.loadURL('https://chokepoint-demo.vercel.app');
+    mainWindow.loadURL('https://chokepoint-demo.vercel.app').catch((err) => {
+      log.warn('Chokepoint is unavailable; showing the offline page', err);
+      mainWindow.loadFile(path.join(__dirname, 'public/offline.html')).catch((offlineErr) => {
+        log.error('Could not load the offline page', offlineErr);
       });
     });
   }
@@ -128,7 +129,7 @@ autoUpdater.on('update-available', (info) => {
       type: 'info',
       title: 'Update Available — Chokepoint v' + info.version,
       message: `Chokepoint ${info.version} available. Current: ${app.getVersion()}. Download now?`,
-      detail: `Release notes: ${info.releaseNotes || 'Security hardening, dual-control improvements, tamper-evident ledger'}\n\nZero-trust: Verified via GitHub Releases signature.`,
+      detail: `Release notes: ${info.releaseNotes || 'Security hardening, dual-control improvements, tamper-evident ledger'}\n\nUpdates are downloaded from GitHub Releases. Signature verification depends on platform and signing configuration.`,
       buttons: ['Download Now', 'Later'],
       defaultId: 0,
     }).then(result => { if (result.response === 0) { autoUpdater.downloadUpdate(); mainWindow.webContents.send('update-downloading'); } });
@@ -144,7 +145,7 @@ autoUpdater.on('update-downloaded', (info) => {
       type: 'info',
       title: 'Update Ready — Restart to Install',
       message: `Chokepoint ${info.version} downloaded — restart?`,
-      detail: 'Verified signature, will install on quit. Audit ledger preserved — tamper-evident.',
+      detail: 'The update is ready to install. Signature verification depends on platform and signing configuration.',
       buttons: ['Restart Now', 'On Next Launch'],
       defaultId: 0,
     }).then(result => { if (result.response === 0) autoUpdater.quitAndInstall(); });
