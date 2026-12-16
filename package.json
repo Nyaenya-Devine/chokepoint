@@ -119,8 +119,10 @@
         }
       ],
       "icon": "public/icon-512.png",
-      "publisherName": "Devine Nyaenya",
-      "verifyUpdateCodeSignature": true
+      "verifyUpdateCodeSignature": true,
+      "signtoolOptions": {
+        "publisherName": "Devine Nyaenya"
+      }
     },
     "linux": {
       "target": [
