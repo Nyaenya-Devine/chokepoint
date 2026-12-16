@@ -2,7 +2,7 @@
   "name": "chokepoint",
   "version": "3.1.1",
   "private": true,
-  "description": "Chokepoint v3.1 — least-privilege access control and tamper-evident audit for sensitive operations.",
+  "description": "Chokepoint v3.1 \u2014 least-privilege access control and tamper-evident audit for sensitive operations.",
   "author": "Devine Nyaenya <devinenyaenya@gmail.com>",
   "license": "MIT",
   "homepage": "https://github.com/Nyaenya-Devine/chokepoint",
@@ -62,7 +62,7 @@
   "build": {
     "appId": "com.chokepoint.security",
     "productName": "Chokepoint",
-    "copyright": "© 2026 Chokepoint — Least-Privilege Dual-Control Tamper-Evident — MIT — Devine Nyaenya",
+    "copyright": "\u00a9 2026 Chokepoint \u2014 Least-Privilege Dual-Control Tamper-Evident \u2014 MIT \u2014 Devine Nyaenya",
     "directories": {
       "output": "dist",
       "buildResources": "public"
@@ -119,8 +119,10 @@
         }
       ],
       "icon": "public/icon-512.png",
-      "publisherName": "Devine Nyaenya",
-      "verifyUpdateCodeSignature": true
+      "verifyUpdateCodeSignature": true,
+      "signtoolOptions": {
+        "publisherName": "Devine Nyaenya"
+      }
     },
     "linux": {
       "target": [
@@ -174,6 +176,12 @@
     "@electron/asar": "4.3.4",
     "glob": "14.0.8",
     "minimatch": "11.0.11",
-    "tar": "8.1.5"
+    "tar": "8.1.5",
+    "app-builder-lib": {
+      "semver": "^7.8.6"
+    },
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
   }
 }
