@@ -54,7 +54,7 @@
     "eslint": "10.16.0",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "^4",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "vitest": "^5.0.5",
     "wait-on": "^9.5.1",
     "xmlbuilder2": "^5.1.1"
