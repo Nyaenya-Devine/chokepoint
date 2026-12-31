@@ -2,7 +2,7 @@
   "name": "chokepoint",
   "version": "3.1.1",
   "private": true,
-  "description": "Chokepoint v3.1 \u2014 least-privilege access control and tamper-evident audit for sensitive operations.",
+  "description": "Chokepoint v3.1 — least-privilege access control and tamper-evident audit for sensitive operations.",
   "author": "Devine Nyaenya <devinenyaenya@gmail.com>",
   "license": "MIT",
   "homepage": "https://github.com/Nyaenya-Devine/chokepoint",
@@ -33,7 +33,7 @@
     "postinstall": "electron-builder install-app-deps || true"
   },
   "dependencies": {
-    "electron-log": "^5.2.1",
+    "electron-log": "^5.5.0",
     "electron-updater": "^6.8.11",
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
@@ -48,23 +48,23 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@typescript-eslint/eslint-plugin": "8.77.0",
+    "@typescript-eslint/parser": "8.77.0",
     "concurrently": "^10.0.6",
-    "electron": "^45.7.0",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.1",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
     "vitest": "^5.0.5",
     "wait-on": "^9.5.1",
-    "xmlbuilder2": "^5.1.4",
-    "@typescript-eslint/parser": "8.77.0",
-    "typescript-eslint": "8.77.0"
+    "xmlbuilder2": "^5.1.4"
   },
   "build": {
     "appId": "com.chokepoint.security",
     "productName": "Chokepoint",
-    "copyright": "\u00a9 2026 Chokepoint \u2014 Least-Privilege Dual-Control Tamper-Evident \u2014 MIT \u2014 Devine Nyaenya",
+    "copyright": "© 2026 Chokepoint — Least-Privilege Dual-Control Tamper-Evident — MIT — Devine Nyaenya",
     "directories": {
       "output": "dist",
       "buildResources": "public"
